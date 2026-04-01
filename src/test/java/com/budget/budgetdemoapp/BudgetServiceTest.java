@@ -1,0 +1,40 @@
+package com.budget.budgetdemoapp;
+
+import com.budget.budgetdemoapp.data.model.repository.Budget;
+import com.budget.budgetdemoapp.data.model.repository.BudgetRepository;
+import com.budget.budgetdemoapp.services.BudgetService;
+import lombok.RequiredArgsConstructor;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+
+@RequiredArgsConstructor
+public class BudgetServiceTest {
+    @Mock
+    BudgetRepository budgetRepository;
+
+    @InjectMocks
+    BudgetService budgetService;
+
+    @Test
+    void TesttoCreateBudgetsuccessfully() {
+        Budget budget = new Budget("january-Budget", 2000, "user1234");
+        when(budgetRepository.save(any(Budget.class))).thenReturn(budget);
+        Budget result = budgetService.createBudget("january-Budget", 2000, "user1234");
+
+        assertNotNull(result);
+        assertEquals("january-Budget", result.getName());
+        assertEquals(2000, result.getAmount());
+        assertEquals("user1234", result.getUserId());
+    }
+
+
+}
