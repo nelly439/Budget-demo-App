@@ -5,6 +5,8 @@ import com.budget.budgetdemoapp.data.model.repository.BudgetRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class BudgetService {
@@ -34,5 +36,28 @@ public class BudgetService {
 
         return budget.getAmount() - budget.getSpent();
 
+    }
+
+    public Budget updateBudget(String bugdetId, double newAmount) {
+        Budget budget = budgetRepository.findById(bugdetId)
+                .orElseThrow(()-> new RuntimeException("invalid bugdetId"));
+
+        if(newAmount <= 0){
+            throw new IllegalArgumentException("Amount must be more than 0");
+        }
+        budget.setAmount(newAmount);
+        return budgetRepository.save(budget);
+    }
+
+    public List<Budget> getAllBudgets(String userId) {
+        if(userId == null || userId.isEmpty()){
+            throw new IllegalArgumentException("userId cannot be empty");
+        }
+        List<Budget> budgets = budgetRepository.findByUserId(userId);
+        if(budgets.isEmpty()){
+            throw new RuntimeException("No budget found for this user");
+        }
+
+        return budgets;
     }
 }

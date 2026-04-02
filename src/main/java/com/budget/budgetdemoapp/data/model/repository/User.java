@@ -11,7 +11,7 @@ import org.springframework.data.annotation.Id;
 public class User {
     @Id
     @Generated
-    private Long userId;
+    private String userId;
 
     private String name;
     private String email;

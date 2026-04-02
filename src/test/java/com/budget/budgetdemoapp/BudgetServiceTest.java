@@ -10,6 +10,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -49,5 +51,40 @@ public class BudgetServiceTest {
 
     }
 
+    @Test
+    void shouldUpdateBudgetAmountSuccessfully() {
+        Budget budget = new Budget("january-Budget", 2000, "user1234",0.0);
+        budget.setId("budget1234");
 
+        Budget updatedBudget = new Budget("january-Budget", 3000, "user1234",0.0);
+        updatedBudget.setId("budget1234");
+        when(budgetRepository.findById("budget1234")).thenReturn(Optional.of(budget));
+        when(budgetRepository.save(any(Budget.class))).thenReturn(updatedBudget);
+
+        Budget result = budgetService.updateBudget("budget1234", 3000.0);
+
+        assertNotNull(result);
+        assertEquals(3000.0, result.getAmount());
+        verify(budgetRepository, atLeastOnce()).findById("budget1234");
+    }
+
+    @Test
+    void shouldGetAllBudgetsForUser() {
+        Budget budget1 = new Budget();
+        budget1.setId("1");
+        budget1.setName("january-Budget");
+
+        Budget budget2 = new Budget();
+        budget2.setId("2");
+        budget2.setName("Transport-Budget");
+
+        List<Budget> budgets = List.of(budget1, budget2);
+        when(budgetRepository.findByUserId("1")).thenReturn(budgets);
+
+        List<Budget> result = budgetService.getAllBudgets("1");
+
+        assertNotNull(result);
+        assertEquals(2,  result.size());
+        verify(budgetRepository, atLeastOnce()).findByUserId("1");
+    }
 }
