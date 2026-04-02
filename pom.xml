@@ -70,6 +70,7 @@
                 <argLine>
                     -javaagent:${settings.localRepository}/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar
                     -XX:+EnableDynamicAgentLoading
+                    -Xshare:off
                 </argLine>
             </configuration>
         </plugin>

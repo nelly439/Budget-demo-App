@@ -14,8 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -87,4 +86,17 @@ public class BudgetServiceTest {
         assertEquals(2,  result.size());
         verify(budgetRepository, atLeastOnce()).findByUserId("1");
     }
-}
+    @Test
+    void shouldThrowWhenExpenseExceedsBudget() {
+        Budget budget = new Budget("January-Budget", 2000, "user1234",0.0);
+        budget.setId("budget1234");
+
+        when(budgetRepository.findById("budget1234")).thenReturn(Optional.of(budget));
+
+        assertThrows(RuntimeException.class, () ->
+                budgetService.addExpense("budget1234", 2500.0)
+        );
+        verify(budgetRepository, never()).save(any(Budget.class));
+    }
+    }
+

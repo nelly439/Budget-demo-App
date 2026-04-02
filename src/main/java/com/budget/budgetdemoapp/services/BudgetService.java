@@ -5,6 +5,7 @@ import com.budget.budgetdemoapp.data.model.repository.BudgetRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -36,6 +37,7 @@ public class BudgetService {
 
         return budget.getAmount() - budget.getSpent();
 
+
     }
 
     public Budget updateBudget(String bugdetId, double newAmount) {
@@ -59,5 +61,21 @@ public class BudgetService {
         }
 
         return budgets;
+    }
+
+    public Object addExpense(String budgetId, double newExpenseAmount) {
+        Budget budget = budgetRepository.findById(budgetId)
+                .orElseThrow(()-> new RuntimeException("Budget not found"));
+
+        if(newExpenseAmount <= 0){
+            throw new IllegalArgumentException("Amount must be more than 0");
+        }
+
+        double remainingAmount = newExpenseAmount - budget.getAmount();
+        if(newExpenseAmount > remainingAmount){
+            throw new IllegalArgumentException("expenseAmount cannot be greater than the remaining amount");
+        }
+        budget.setSpent(budget.getSpent() + newExpenseAmount);
+        return budgetRepository.save(budget);
     }
 }
