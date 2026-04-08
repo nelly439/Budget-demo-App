@@ -7,7 +7,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 @Data
 @RequiredArgsConstructor
-@Document(collation = "budgets")
+@Document(collection = "budgets")
 public class Budget {
     @Id
     private String id;

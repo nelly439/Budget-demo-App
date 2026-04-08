@@ -49,7 +49,7 @@ public class UserServiceTest {
 
         assertNotNull(result);
         assertEquals("nelly", result.getName());
-        
+
     }
 
     }
