@@ -9,4 +9,5 @@ public interface UserRepository extends MongoRepository<User, Long> {
 
     boolean existsByName(String name);
     Optional<User> findByEmailAndPassword(String email, String password);
+    
 }

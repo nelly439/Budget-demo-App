@@ -28,75 +28,46 @@ public class BudgetServiceTest {
     BudgetService budgetService;
 
     @Test
-    void TesttoCreateBudgetsuccessfully() {
-        Budget budget = new Budget("january-Budget", 2000, "user1234",0.0);
-        when(budgetRepository.save(any(Budget.class))).thenReturn(budget);
-        Budget result = budgetService.createBudget("january-Budget", 2000, "user1234", 0.0);
+    void TesttoCreateBudgetSavesuccessfully() {
+        Budget budget = new Budget("001", 5000.0);
+        when(budgetRepository.save(any(Budget.class)))
+                .thenReturn(budget);
 
-        assertNotNull(result);
-        assertEquals("january-Budget", result.getName());
-        assertEquals(2000, result.getAmount());
-        assertEquals("user1234", result.getUserId());
+        Budget result = budgetService.createBudget(budget);
+
+        assertEquals("001", result.getId());
+        assertEquals(5000.0, result.getTotalAmount());
+        verify(budgetRepository, times(1)).save(budget);
     }
 
     @Test
-    void shouldCalculateRemainingBalanceCorrectly() {
-        Budget budget= new Budget("january-Budget",2000, "user1234",0.0);
-        budget.setSpent(500);
-        when(budgetRepository.findById("budget1234")).thenReturn(Optional.of(budget));
-        double remainingBalance = budgetService.getRemainingBalance("budget1234");
+    void testGetBudgetbyId() {
+        Budget budget = new Budget("001", 5000.0);
 
-        assertEquals(1500.0, remainingBalance);
+        when(budgetRepository.findById("001"))
+                .thenReturn(Optional.of(budget));
 
+        Budget result = budgetService.getBudgetById("001");
+
+        assertEquals("001", result.getId());
     }
 
     @Test
-    void shouldUpdateBudgetAmountSuccessfully() {
-        Budget budget = new Budget("january-Budget", 2000, "user1234",0.0);
-        budget.setId("budget1234");
+    void testToGetAllBudgets() {
+        when(budgetRepository.findAll())
+                .thenReturn(List.of(new Budget("001", 5000.0), new Budget("002", 6000.0)));
+        List<Budget> result = budgetService.getAllBudgets();
 
-        Budget updatedBudget = new Budget("january-Budget", 3000, "user1234",0.0);
-        updatedBudget.setId("budget1234");
-        when(budgetRepository.findById("budget1234")).thenReturn(Optional.of(budget));
-        when(budgetRepository.save(any(Budget.class))).thenReturn(updatedBudget);
-
-        Budget result = budgetService.updateBudget("budget1234", 3000.0);
-
-        assertNotNull(result);
-        assertEquals(3000.0, result.getAmount());
-        verify(budgetRepository, atLeastOnce()).findById("budget1234");
+        assertEquals(2, result.size());
     }
 
     @Test
-    void shouldGetAllBudgetsForUser() {
-        Budget budget1 = new Budget();
-        budget1.setId("1");
-        budget1.setName("january-Budget");
+    void testDeleteBudget(){
+        Budget budget = new Budget("001", 5000.0);
+        budgetService.deleteBudget("001");
+        verify(budgetRepository, times(1)).deleteById("001");
 
-        Budget budget2 = new Budget();
-        budget2.setId("2");
-        budget2.setName("Transport-Budget");
-
-        List<Budget> budgets = List.of(budget1, budget2);
-        when(budgetRepository.findByUserId("1")).thenReturn(budgets);
-
-        List<Budget> result = budgetService.getAllBudgets("1");
-
-        assertNotNull(result);
-        assertEquals(2,  result.size());
-        verify(budgetRepository, atLeastOnce()).findByUserId("1");
     }
-    @Test
-    void shouldThrowWhenExpenseExceedsBudget() {
-        Budget budget = new Budget("January-Budget", 2000, "user1234",0.0);
-        budget.setId("budget1234");
 
-        when(budgetRepository.findById("budget1234")).thenReturn(Optional.of(budget));
-
-        assertThrows(RuntimeException.class, () ->
-                budgetService.addExpense("budget1234", 2500.0)
-        );
-        verify(budgetRepository, never()).save(any(Budget.class));
-    }
-    }
+}
 

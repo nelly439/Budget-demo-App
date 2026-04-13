@@ -7,6 +7,7 @@ import java.util.List;
 
 @Repository
 public interface BudgetRepository extends MongoRepository<Budget, String> {
-    List<Budget> findByUserId(String userId);
-    boolean existsByName(String name);
+    List<Budget>findAll();
+
 }
+
