@@ -51,6 +51,5 @@ public class UserServiceTest {
         assertEquals("nelly", result.getName());
 
     }
-
     }
 
