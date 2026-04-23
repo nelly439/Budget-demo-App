@@ -14,7 +14,9 @@ import java.util.List;
 @NoArgsConstructor
 @Document(collection = "budgets")
 public class Budget {
+   @Id
    private String id;
+
    private double totalAmount;
 
 

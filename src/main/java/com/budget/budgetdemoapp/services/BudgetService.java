@@ -12,7 +12,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class BudgetService {
 
-    private BudgetRepository budgetRepository;
+    private final BudgetRepository budgetRepository;
 
 
 

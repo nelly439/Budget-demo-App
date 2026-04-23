@@ -9,6 +9,8 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/categories")
+
+@CrossOrigin(origins = "http://localhost:5173")
 public class CategoryController {
     @Autowired
     private CategoryRepository categoryRepository;
@@ -19,8 +21,12 @@ public class CategoryController {
     }
 
     @GetMapping("/{budgetId}/categories")
-    public List<Category> getCategoryByBudgetId(@PathVariable String BudgetId) {
-        return categoryRepository.findByBudgetId(BudgetId);
+    public List<Category> getCategoryByBudgetId(@PathVariable String budgetId) {
+        return categoryRepository.findByBudgetId(budgetId);
+    }
+    @GetMapping
+    public List<Category> getAllCategories() {
+        return categoryRepository.findAll();
     }
 
     @DeleteMapping("/{id}")
