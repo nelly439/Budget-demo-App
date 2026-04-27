@@ -19,15 +19,12 @@ public class UserController {
     private final SessionService sessionService;
 
     @PostMapping("/register")
-    public User register(@RequestParam String name,
-                         @RequestParam String email,
-                         @RequestParam String password) {
+    public User register(@RequestParam String name, @RequestParam String email, @RequestParam String password) {
         return userService.register(name, email, password);
     }
 
     @PostMapping("/login")
-    public Map<String, String> login(@RequestParam String email,
-                                     @RequestParam String password) {
+    public Map<String, String> login(@RequestParam String email, @RequestParam String password) {
         User user = userService.login(email, password);
         Session session = sessionService.createSession(user.getUserId());
         Map<String, String> response = new HashMap<>();

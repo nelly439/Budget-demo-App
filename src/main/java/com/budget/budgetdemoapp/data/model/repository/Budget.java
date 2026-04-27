@@ -18,6 +18,7 @@ public class Budget {
    private String id;
 
    private double totalAmount;
+   private String userId;
 
 
 }

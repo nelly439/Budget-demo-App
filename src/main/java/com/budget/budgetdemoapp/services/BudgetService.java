@@ -5,7 +5,6 @@ import com.budget.budgetdemoapp.data.model.repository.BudgetRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -25,6 +24,14 @@ public class BudgetService {
     public Budget getBudgetById(String id) {
         return budgetRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Budget Not Found"));
+    }
+
+    public List<Budget> getBudgetsByUserId(String userId) {
+        List<Budget> budgets = budgetRepository.findByUserId(userId);
+        if (budgets == null || budgets.isEmpty()) {
+            return new java.util.ArrayList<>();
+        }
+        return budgets;
     }
 
     public List<Budget> getAllBudgets() {

@@ -14,6 +14,7 @@ import java.time.LocalDateTime;
 public class Session {
         @Id
         private String id;
+
         private String userId;
         private String sessionToken;
         private LocalDateTime createdAt;

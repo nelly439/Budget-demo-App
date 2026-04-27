@@ -7,4 +7,5 @@ import java.util.List;
 @Repository
 public interface CategoryRepository extends MongoRepository<Category, String> {
     List<Category> findByBudgetId(String budgetId);
+    List<Category> findByUserId(String userId);
 }
